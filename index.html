@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GEOSURVEY – Topografía e Ingeniería de precisión en Colombia. Levantamientos topográficos, georeferenciación GNSS, fotogrametría con drones y modelado 3D." />
+  <meta name="keywords" content="topografía Colombia, levantamiento topográfico, GNSS, fotogrametría drones, ingeniería civil, catastro, replanteo obra" />
+  <meta name="author" content="GEOSURVEY Topografía & Ingeniería" />
+  <title>GEOSURVEY | Topografía & Ingeniería – Colombia</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ======================================================
+       VARIABLES & RESET
+    ====================================================== */
+    :root {
+      --navy-900: #071526;
+      --navy-800: #0D1F38;
+      --navy-700: #122847;
+      --navy-600: #1A3560;
+      --navy-500: #1E4080;
+      --blue-400: #2563a8;
+      --blue-300: #3b82c4;
+      --gold: #C9A84C;
+      --gold-light: #E2C46A;
+      --white: #FFFFFF;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-400: #94A3B8;
+      --gray-600: #475569;
+      --gray-800: #1E293B;
+      --shadow-sm: 0 2px 8px rgba(7,21,38,.10);
+      --shadow-md: 0 6px 24px rgba(7,21,38,.15);
+      --shadow-lg: 0 16px 48px rgba(7,21,38,.22);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: var(--gray-800);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ======================================================
+       UTILITY
+    ====================================================== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--navy-800);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-title span { color: var(--blue-400); }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      max-width: 640px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy-900);
+      border-color: var(--gold);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.12);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-navy {
+      background: var(--navy-700);
+      color: var(--white);
+      border-color: var(--navy-700);
+    }
+    .btn-navy:hover {
+      background: var(--navy-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ======================================================
+       HEADER / NAV
+    ====================================================== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(7,21,38,.0);
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+      padding: 22px 0;
+    }
+    #header.scrolled {
+      background: var(--navy-900);
+      box-shadow: 0 4px 30px rgba(0,0,0,.4);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--navy-600), var(--blue-400));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-icon i { color: var(--white); font-size: 1.3rem; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: .08em;
+      line-height: 1;
+    }
+    .brand-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .55rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.82);
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold);
+      background: rgba(201,168,76,.1);
+    }
+    .nav-cta { flex-shrink: 0; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--navy-900);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 100px 24px 40px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 8px;
+      width: 100%;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.08);
+      transition: var(--transition);
+    }
+    .mobile-nav a:hover { background: rgba(201,168,76,.15); color: var(--gold); border-color: var(--gold); }
+
+    /* ======================================================
+       HERO
+    ====================================================== */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(7,21,38,.92) 0%, rgba(13,31,56,.85) 55%, rgba(26,53,96,.75) 100%),
+        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,.12);
+      border: 1px solid rgba(201,168,76,.3);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+    .hero-badge i { font-size: .8rem; }
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 28px;
+    }
+    .hero-title .accent { color: var(--gold); }
+    .hero-title .blue-accent { color: #6baed6; }
+    .hero-subtitle {
+      font-size: clamp(.95rem, 1.5vw, 1.15rem);
+      color: rgba(255,255,255,.78);
+      line-height: 1.75;
+      margin-bottom: 42px;
+      max-width: 580px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: .78rem;
+      color: rgba(255,255,255,.6);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-top: 4px;
+    }
+    .hero-visual {
+      position: absolute;
+      right: -60px; top: 50%;
+      transform: translateY(-50%);
+      width: 480px;
+      opacity: .08;
+      pointer-events: none;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.4);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      animation: bounce 2.4s ease-in-out infinite;
+    }
+    .scroll-hint i { font-size: 1.2rem; }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ======================================================
+       TAGLINE BAR
+    ====================================================== */
+    .tagline-bar {
+      background: var(--gold);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+    .tagline-bar-inner {
+      display: flex;
+      gap: 0;
+      animation: marquee 28s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+    .tagline-bar-inner span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--navy-900);
+      padding: 0 40px;
+    }
+    .tagline-bar-inner span.dot { padding: 0 8px; opacity: .5; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ======================================================
+       QUIÉNES SOMOS
+    ====================================================== */
+    #nosotros {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .nosotros-img-wrap {
+      position: relative;
+    }
+    .nosotros-img-main {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .nosotros-img-badge {
+      position: absolute;
+      bottom: -28px; right: -28px;
+      background: var(--navy-800);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .nosotros-img-badge .num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .nosotros-img-badge .label {
+      font-size: .72rem;
+      color: rgba(255,255,255,.65);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-top: 4px;
+    }
+    .nosotros-img-accent {
+      position: absolute;
+      top: -20px; left: -20px;
+      width: 100px; height: 100px;
+      border: 3px solid var(--gold);
+      border-radius: var(--radius);
+      opacity: .3;
+      pointer-events: none;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .value-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: var(--transition);
+    }
+    .value-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .value-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--navy-700), var(--blue-400));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .value-icon i { color: var(--gold); font-size: .95rem; }
+    .value-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 3px;
+    }
+    .value-desc { font-size: .78rem; color: var(--gray-600); line-height: 1.5; }
+
+    /* ======================================================
+       SERVICIOS
+    ====================================================== */
+    #servicios {
+      padding: 100px 0;
+      background: var(--gray-50);
+    }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-header .section-subtitle { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--blue-400));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      border-color: transparent;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-6px);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon-wrap {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--navy-700), var(--navy-600));
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-icon-wrap {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    }
+    .service-icon-wrap i {
+      color: var(--gold);
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-icon-wrap i { color: var(--navy-900); }
+    .service-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 10px;
+    }
+    .service-desc {
+      font-size: .87rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--blue-400);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .service-link i { font-size: .7rem; transition: transform var(--transition); }
+    .service-link:hover { color: var(--gold); }
+    .service-link:hover i { transform: translateX(4px); }
+
+    /* ======================================================
+       TECNOLOGÍA
+    ====================================================== */
+    #tecnologia {
+      padding: 100px 0;
+      background: var(--navy-900);
+      position: relative;
+      overflow: hidden;
+    }
+    #tecnologia::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+    #tecnologia .section-title { color: var(--white); }
+    #tecnologia .section-subtitle { color: rgba(255,255,255,.6); }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .tech-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .tech-card:hover {
+      background: rgba(201,168,76,.08);
+      border-color: rgba(201,168,76,.3);
+      transform: translateY(-6px);
+    }
+    .tech-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--navy-600), var(--blue-400));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      border: 2px solid rgba(201,168,76,.25);
+      transition: var(--transition);
+    }
+    .tech-card:hover .tech-icon {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--blue-400), var(--navy-600));
+    }
+    .tech-icon i { color: var(--gold); font-size: 1.7rem; }
+    .tech-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .tech-desc { font-size: .82rem; color: rgba(255,255,255,.5); line-height: 1.6; }
+    .tech-spec {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(201,168,76,.12);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      border: 1px solid rgba(201,168,76,.25);
+    }
+
+    /* ======================================================
+       PROYECTOS
+    ====================================================== */
+    #proyectos {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .projects-filter {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--gray-200);
+      color: var(--gray-600);
+      background: transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: var(--white);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .project-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .project-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .project-card:hover img { transform: scale(1.07); }
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(7,21,38,.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .project-card:hover .project-overlay { opacity: 1; transform: translateY(0); }
+    .project-cat {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .project-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .project-loc {
+      font-size: .8rem;
+      color: rgba(255,255,255,.65);
+      display: flex; align-items: center; gap: 5px;
+    }
+    /* Always-visible project label for non-hover */
+    .project-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(180deg, transparent, rgba(7,21,38,.75));
+      padding: 32px 20px 16px;
+      pointer-events: none;
+    }
+    .project-label-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* ======================================================
+       COBERTURA
+    ====================================================== */
+    #cobertura {
+      padding: 100px 0;
+      background: var(--gray-50);
+    }
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .coverage-map {
+      background: var(--navy-800);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 4/5;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+    .coverage-map svg { width: 100%; height: 100%; }
+    .coverage-map .map-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(37,99,168,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cities-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .city-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .city-item:hover { border-color: var(--gold); transform: translateX(4px); }
+    .city-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(201,168,76,.2);
+    }
+    .city-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--navy-800);
+    }
+    .national-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--navy-800);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 20px;
+    }
+    .national-badge i { color: var(--gold); font-size: 1.4rem; }
+    .national-badge p { font-size: .88rem; line-height: 1.55; color: rgba(255,255,255,.75); }
+    .national-badge strong { color: var(--gold); }
+
+    /* ======================================================
+       CONTACTO
+    ====================================================== */
+    #contacto {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy-800);
+      margin-bottom: 16px;
+    }
+    .contact-info p {
+      color: var(--gray-600);
+      font-size: .92rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--navy-700), var(--navy-600));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-item-icon i { color: var(--gold); font-size: 1.05rem; }
+    .contact-item-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 2px;
+    }
+    .contact-item-value {
+      font-size: .9rem;
+      color: var(--navy-800);
+      font-weight: 500;
+    }
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .social-link {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gray-600);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+    }
+    .form-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-800);
+      margin-bottom: 28px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 13px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-family: 'Raleway', sans-serif;
+      font-size: .9rem;
+      color: var(--gray-800);
+      background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-400);
+      box-shadow: 0 0 0 3px rgba(37,99,168,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { margin-top: 8px; width: 100%; justify-content: center; }
+
+    /* ======================================================
+       FOOTER
+    ====================================================== */
+    footer {
+      background: var(--navy-900);
+      padding: 72px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand p {
+      font-size: .87rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.7;
+      margin-top: 20px;
+      margin-bottom: 24px;
+    }
+    .footer-col-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: .87rem;
+      color: rgba(255,255,255,.5);
+      transition: var(--transition);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .footer-links a::before {
+      content: '';
+      display: block;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-links a:hover::before { opacity: 1; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      font-size: .8rem;
+      color: rgba(255,255,255,.3);
+    }
+    .footer-bottom a { color: rgba(255,255,255,.5); transition: color var(--transition); }
+    .footer-bottom a:hover { color: var(--gold); }
+    .footer-cert {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,.08);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 50px;
+      padding: 6px 14px;
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+
+    /* ======================================================
+       FLOATING CTA (WhatsApp)
+    ====================================================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 900;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: var(--white);
+      box-shadow: 0 6px 24px rgba(37,211,102,.45);
+      transition: var(--transition);
+      animation: pulse-wa 3s ease-in-out infinite;
+    }
+    .whatsapp-float:hover { transform: scale(1.12); box-shadow: 0 10px 32px rgba(37,211,102,.55); }
+    @keyframes pulse-wa {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,.45); }
+      50% { box-shadow: 0 6px 36px rgba(37,211,102,.7); }
+    }
+
+    /* ======================================================
+       ANIMATIONS
+    ====================================================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ======================================================
+       BACK TO TOP
+    ====================================================== */
+    .back-top {
+      position: fixed;
+      bottom: 96px; right: 28px;
+      z-index: 900;
+      width: 42px; height: 42px;
+      background: var(--navy-700);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      font-size: .9rem;
+      cursor: pointer;
+      opacity: 0; pointer-events: none;
+      transition: var(--transition);
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+    .back-top:hover { background: var(--gold); color: var(--navy-900); }
+
+    /* ======================================================
+       RESPONSIVE
+    ====================================================== */
+    @media (max-width: 1024px) {
+      .nosotros-grid { grid-template-columns: 1fr; gap: 48px; }
+      .nosotros-img-main { height: 360px; }
+      .nosotros-img-badge { right: 16px; bottom: -20px; }
+      .coverage-grid { grid-template-columns: 1fr; }
+      .coverage-map { aspect-ratio: 16/9; max-height: 300px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .values-grid { grid-template-columns: 1fr; }
+      .cities-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .tech-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { justify-content: center; }
+      .contact-form-wrap { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======================================================
+     HEADER
+====================================================== -->
+<header id="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="#inicio" class="brand">
+        <div class="brand-icon">
+          <i class="fas fa-globe"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GEOSURVEY</span>
+          <span class="brand-tagline">Topografía & Ingeniería</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#tecnologia">Tecnología</a></li>
+        <li><a href="#cobertura">Cobertura</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <a href="#contacto" class="btn btn-primary nav-cta">
+        <i class="fas fa-paper-plane"></i> Solicitar Cotización
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#inicio" class="mobile-link">Inicio</a>
+  <a href="#nosotros" class="mobile-link">Nosotros</a>
+  <a href="#servicios" class="mobile-link">Servicios</a>
+  <a href="#proyectos" class="mobile-link">Proyectos</a>
+  <a href="#tecnologia" class="mobile-link">Tecnología</a>
+  <a href="#cobertura" class="mobile-link">Cobertura</a>
+  <a href="#contacto" class="mobile-link">Contacto</a>
+</div>
+
+<!-- ======================================================
+     HERO
+====================================================== -->
+<section id="inicio">
+  <div id="hero">
+    <div class="hero-grid-lines"></div>
+    <div class="container">
+      <div class="hero-content fade-up visible">
+        <div class="hero-badge">
+          <i class="fas fa-crosshairs"></i>
+          Empresa certificada · Colombia
+        </div>
+        <h1 class="hero-title">
+          Precisión Geospacial,<br/>
+          <span class="accent">Ingeniería Inteligente,</span><br/>
+          <span class="blue-accent">Resultados que Construyen</span>
+        </h1>
+        <p class="hero-subtitle">
+          Soluciones avanzadas en topografía e ingeniería para proyectos de infraestructura, construcción, minería y desarrollo territorial en toda Colombia. Tecnología de vanguardia y equipo altamente calificado.
+        </p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary">
+            <i class="fas fa-file-invoice"></i> Solicitar Cotización
+          </a>
+          <a href="#nosotros" class="btn btn-outline">
+            <i class="fas fa-play-circle"></i> Conocer más
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">+500</div>
+            <div class="hero-stat-label">Proyectos ejecutados</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">15+</div>
+            <div class="hero-stat-label">Años de experiencia</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">32</div>
+            <div class="hero-stat-label">Departamentos cubiertos</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">Satisfacción del cliente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Explorar</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     TAGLINE BAR
+====================================================== -->
+<div class="tagline-bar">
+  <div class="tagline-bar-inner" aria-hidden="true">
+    <span>Precisión Geospacial</span><span class="dot">◆</span>
+    <span>Ingeniería Inteligente</span><span class="dot">◆</span>
+    <span>Resultados que Construyen</span><span class="dot">◆</span>
+    <span>Tecnología Avanzada</span><span class="dot">◆</span>
+    <span>Cobertura Nacional</span><span class="dot">◆</span>
+    <span>Equipo Certificado</span><span class="dot">◆</span>
+    <span>Precisión Geospacial</span><span class="dot">◆</span>
+    <span>Ingeniería Inteligente</span><span class="dot">◆</span>
+    <span>Resultados que Construyen</span><span class="dot">◆</span>
+    <span>Tecnología Avanzada</span><span class="dot">◆</span>
+    <span>Cobertura Nacional</span><span class="dot">◆</span>
+    <span>Equipo Certificado</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ======================================================
+     QUIÉNES SOMOS
+====================================================== -->
+<section id="nosotros">
+  <div class="container">
+    <div class="nosotros-grid">
+      <!-- Imagen -->
+      <div class="nosotros-img-wrap fade-up">
+        <img
+          src="https://images.unsplash.com/photo-1581094480591-8c1ff81cc9e9?w=800&q=80"
+          alt="Topógrafo GEOSURVEY en campo"
+          class="nosotros-img-main"
+        />
+        <div class="nosotros-img-accent"></div>
+        <div class="nosotros-img-badge">
+          <div class="num">15+</div>
+          <div class="label">Años de experiencia</div>
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div class="fade-up">
+        <span class="section-tag">Quiénes Somos</span>
+        <h2 class="section-title">
+          Líderes en <span>Topografía</span><br/>e Ingeniería en Colombia
+        </h2>
+        <p class="section-subtitle">
+          GEOSURVEY es una empresa especializada en servicios de topografía e ingeniería, con enfoque en precisión, innovación y soluciones eficientes. Apoyamos proyectos de infraestructura, construcción, minería, energía y desarrollo territorial con tecnología de vanguardia y un equipo altamente calificado.
+        </p>
+        <p class="section-subtitle" style="margin-top:16px;">
+          Cumplimos rigurosamente con la normativa IGAC, INVIAS y los estándares técnicos colombianos, garantizando precisión submétrica y entrega oportuna en cada proyecto.
+        </p>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon"><i class="fas fa-crosshairs"></i></div>
+            <div>
+              <div class="value-title">Precisión</div>
+              <div class="value-desc">Tolerancias centimétricas garantizadas en todos nuestros levantamientos.</div>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon"><i class="fas fa-microchip"></i></div>
+            <div>
+              <div class="value-title">Tecnología</div>
+              <div class="value-desc">Equipos de última generación y software especializado.</div>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon"><i class="fas fa-shield-halved"></i></div>
+            <div>
+              <div class="value-title">Confianza</div>
+              <div class="value-desc">Más de 500 proyectos exitosos respaldan nuestra trayectoria.</div>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon"><i class="fas fa-users"></i></div>
+            <div>
+              <div class="value-title">Compromiso</div>
+              <div class="value-desc">Equipo experto comprometido con la calidad y el éxito de cada proyecto.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     SERVICIOS
+====================================================== -->
+<section id="servicios">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Nuestros Servicios</span>
+      <h2 class="section-title">Soluciones Topográficas<br/><span>Integrales</span></h2>
+      <p class="section-subtitle">
+        Ofrecemos un portafolio completo de servicios topográficos y de ingeniería, adaptados a cada tipo de proyecto en Colombia.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-map"></i></div>
+        <h3 class="service-title">Levantamientos Planimétricos</h3>
+        <p class="service-desc">Representación detallada de elementos horizontales del terreno: linderos, vías, edificaciones e infraestructura con alta precisión posicional.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-mountain"></i></div>
+        <h3 class="service-title">Levantamientos Altimétricos</h3>
+        <p class="service-desc">Determinación precisa de cotas y diferencias de nivel del terreno mediante nivelación geométrica y trigonométrica de alta exactitud.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-layer-group"></i></div>
+        <h3 class="service-title">Levantamientos Planialtimétricos</h3>
+        <p class="service-desc">Combinación integral de información planimétrica y altimétrica para una representación completa y precisa del relieve y características del terreno.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-ruler-combined"></i></div>
+        <h3 class="service-title">Replanteos de Obra Civil</h3>
+        <p class="service-desc">Materialización en campo de los diseños de ingeniería, ejes viales, edificaciones y redes de servicios con tolerancias constructivas rigurosas.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-satellite"></i></div>
+        <h3 class="service-title">Georeferenciación GNSS</h3>
+        <p class="service-desc">Posicionamiento de alta precisión con GPS diferencial y RTK, cumpliendo estándares IGAC para catastro, cartografía y proyectos de infraestructura.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-file-alt"></i></div>
+        <h3 class="service-title">Catastro y Actualización Predial</h3>
+        <p class="service-desc">Levantamientos catastrales para actualización de bases de datos del IGAC, linderos prediales, cabidas superficiarias y memorias descriptivas.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-drone"></i></div>
+        <h3 class="service-title">Fotogrametría con Dron</h3>
+        <p class="service-desc">Captura aérea de alta resolución con drones RTK para ortofotografías, modelos 3D y análisis de grandes extensiones de terreno en tiempo récord.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-cube"></i></div>
+        <h3 class="service-title">Modelado Digital del Terreno</h3>
+        <p class="service-desc">Generación de MDT y MDS de alta resolución para análisis hidrológicos, diseño de vías, cálculos volumétricos y planificación territorial.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-calculator"></i></div>
+        <h3 class="service-title">Cálculo de Volúmenes</h3>
+        <p class="service-desc">Determinación precisa de volúmenes de corte, relleno y material para proyectos de minería, construcción vial, presas y movimiento de tierras.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-contour-map" style="font-size:1.4rem;">⛰</i></div>
+        <div class="service-icon-wrap" style="display:none"></div>
+        <h3 class="service-title">Curvas de Nivel</h3>
+        <p class="service-desc">Generación de curvas de nivel con equidistancias variables, esenciales para diseño arquitectónico, urbanístico, vial e hidrológico.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-draw-polygon"></i></div>
+        <h3 class="service-title">Deslindes y Subdivisiones</h3>
+        <p class="service-desc">Determinación y demarcación de linderos prediales, subdivisiones catastrales y segregaciones conforme a la normativa vigente colombiana.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-road"></i></div>
+        <h3 class="service-title">Topografía para Vías</h3>
+        <p class="service-desc">Estudios de corredor, ejes, perfiles longitudinales y secciones transversales para proyectos viales urbanos e interurbanos bajo norma INVIAS.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-city"></i></div>
+        <h3 class="service-title">Topografía para Urbanismo</h3>
+        <p class="service-desc">Soporte técnico topográfico para planes parciales, urbanizaciones, parcelaciones y proyectos de desarrollo urbano integral.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap"><i class="fas fa-hard-hat"></i></div>
+        <h3 class="service-title">Supervisión Técnica en Campo</h3>
+        <p class="service-desc">Control y verificación topográfica durante la ejecución de obras civiles, asegurando el cumplimiento de tolerancias y especificaciones técnicas.</p>
+        <a href="#contacto" class="service-link">Más información <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     TECNOLOGÍA
+====================================================== -->
+<section id="tecnologia">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-header fade-up">
+      <span class="section-tag">Equipamiento</span>
+      <h2 class="section-title">Tecnología de <span>Vanguardia</span></h2>
+      <p class="section-subtitle">
+        Contamos con equipos de última generación que garantizan resultados confiables, eficientes y de alta precisión en cada proyecto.
+      </p>
+    </div>
+
+    <div class="tech-grid">
+
+      <div class="tech-card fade-up">
+        <div class="tech-icon"><i class="fas fa-drafting-compass"></i></div>
+        <div class="tech-name">Estación Total</div>
+        <p class="tech-desc">Estaciones totales robotizadas de alta precisión angular y de distancia para levantamientos complejos.</p>
+        <span class="tech-spec">±1" / 1mm+1ppm</span>
+      </div>
+
+      <div class="tech-card fade-up">
+        <div class="tech-icon"><i class="fas fa-satellite-dish"></i></div>
+        <div class="tech-name">GPS Diferencial RTK</div>
+        <p class="tech-desc">Receptores GNSS multi-constelación con corrección diferencial en tiempo real para posicionamiento de alta exactitud.</p>
+        <span class="tech-spec">Precisión 1–3 cm RTK</span>
+      </div>
+
+      <div class="tech-card fade-up">
+        <div class="tech-icon"><i class="fas fa-helicopter"></i></div>
+        <div class="tech-name">Drones RTK</div>
+        <p class="tech-desc">UAVs de última generación con receptor GNSS integrado para fotogrametría y mapeo aéreo de alta resolución.</p>
+        <span class="tech-spec">GSD hasta 1 cm/px</span>
+      </div>
+
+      <div class="tech-card fade-up">
+        <div class="tech-icon"><i class="fas fa-desktop"></i></div>
+        <div class="tech-name">Software CAD / GIS</div>
+        <p class="tech-desc">AutoCAD Civil 3D, ArcGIS Pro, QGIS y software especializado para procesamiento y entrega de información geoespacial.</p>
+        <span class="tech-spec">CAD · GIS · BIM</span>
+      </div>
+
+      <div class="tech-card fade-up">
+        <div class="tech-icon"><i class="fas fa-broadcast-tower"></i></div>
+        <div class="tech-name">Escáner Láser 3D</div>
+        <p class="tech-desc">Escáneres LiDAR terrestres para captura de nubes de puntos de alta densidad en estructuras, túneles y terrenos complejos.</p>
+        <span class="tech-spec">Hasta 2M pts/seg</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     PROYECTOS
+====================================================== -->
+<section id="proyectos">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Portafolio</span>
+      <h2 class="section-title">Proyectos <span>Destacados</span></h2>
+      <p class="section-subtitle">
+        Una muestra de nuestra experiencia ejecutando proyectos de envergadura en toda Colombia.
+      </p>
+    </div>
+
+    <div class="projects-filter fade-up">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Vías</button>
+      <button class="filter-btn">Urbanismo</button>
+      <button class="filter-btn">Minería</button>
+      <button class="filter-btn">Catastro</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Corredor vial Bogotá-Villavicencio" loading="lazy" />
+        <div class="project-label">
+          <div class="project-label-title">Corredor vial Bogotá–Villavicencio</div>
+        </div>
+        <div class="project-overlay">
+          <div class="project-cat">Topografía Vial</div>
+          <div class="project-name">Corredor vial Bogotá–Villavicencio</div>
+          <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Cundinamarca / Meta</div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Plan parcial Medellín" loading="lazy" />
+        <div class="project-label">
+          <div class="project-label-title">Plan Parcial de Desarrollo Urbano</div>
+        </div>
+        <div class="project-overlay">
+          <div class="project-cat">Urbanismo</div>
+          <div class="project-name">Plan Parcial de Desarrollo Urbano</div>
+          <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Medellín, Antioquia</div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Actualización catastral Barranquilla" loading="lazy" />
+        <div class="project-label">
+          <div class="project-label-title">Actualización Catastral Multipropósito</div>
+        </div>
+        <div class="project-overlay">
+          <div class="project-cat">Catastro</div>
+          <div class="project-name">Actualización Catastral Multipropósito</div>
+          <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Barranquilla, Atlántico</div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Fotogrametría minera Cerrejón" loading="lazy" />
+        <div class="project-label">
+          <div class="project-label-title">Levantamiento Aéreo Zona Minera</div>
+        </div>
+        <div class="project-overlay">
+          <div class="project-cat">Minería · Drones</div>
+          <div class="project-name">Levantamiento Aéreo Zona Minera</div>
+          <div class="project-loc"><i class="fas fa-map-marker-alt"></i> La Guajira</div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=80" alt="Proyecto hidroeléctrico" loading="lazy" />
+        <div class="project-label">
+          <div class="project-label-title">Proyecto Hidroeléctrico Ituango</div>
+        </div>
+        <div class="project-overlay">
+          <div class="project-cat">Ingeniería Civil</div>
+          <div class="project-name">Proyecto Hidroeléctrico – Control topográfico</div>
+          <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Norte de Antioquia</div>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <img src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=600&q=80" alt="Parcelación industrial Cali" loading="lazy" />
+        <div class="project-label">
+          <div class="project-label-title">Parcelación Zona Industrial</div>
+        </div>
+        <div class="project-overlay">
+          <div class="project-cat">Catastro · Deslindes</div>
+          <div class="project-name">Parcelación Zona Industrial</div>
+          <div class="project-loc"><i class="fas fa-map-marker-alt"></i> Cali, Valle del Cauca</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     COBERTURA
+====================================================== -->
+<section id="cobertura">
+  <div class="container">
+    <div class="coverage-grid">
+
+      <!-- Mapa SVG Colombia simplificado -->
+      <div class="coverage-map fade-up" role="img" aria-label="Mapa de cobertura GEOSURVEY en Colombia">
+        <div class="map-overlay"></div>
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="padding:20px;">
+          <!-- Silueta simplificada Colombia -->
+          <path d="M180 40 L210 35 L240 50 L260 70 L270 100 L280 120 L290 150 L285 180 L275 200 L265 230 L270 260 L260 290 L250 320 L240 350 L230 380 L220 410 L210 440 L200 460 L190 440 L180 420 L170 390 L160 360 L150 330 L145 300 L140 270 L135 240 L130 210 L120 185 L110 160 L105 135 L110 110 L120 85 L135 65 L155 48 Z"
+            fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" />
+          <!-- Región norte -->
+          <path d="M155 48 L135 65 L120 85 L130 75 L160 60 L180 40 Z"
+            fill="rgba(37,99,168,0.15)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <!-- Puntos ciudades -->
+          <!-- Bogotá -->
+          <circle cx="185" cy="265" r="7" fill="var(--gold)" opacity="0.9"/>
+          <circle cx="185" cy="265" r="14" fill="var(--gold)" opacity="0.2"/>
+          <text x="197" y="269" fill="white" font-size="10" font-family="Montserrat" font-weight="700">Bogotá</text>
+          <!-- Medellín -->
+          <circle cx="155" cy="205" r="6" fill="#6baed6" opacity="0.9"/>
+          <circle cx="155" cy="205" r="12" fill="#6baed6" opacity="0.2"/>
+          <text x="165" y="209" fill="white" font-size="9" font-family="Montserrat">Medellín</text>
+          <!-- Cali -->
+          <circle cx="155" cy="320" r="5" fill="#6baed6" opacity="0.9"/>
+          <text x="163" y="324" fill="white" font-size="9" font-family="Montserrat">Cali</text>
+          <!-- Barranquilla -->
+          <circle cx="165" cy="95" r="5" fill="#6baed6" opacity="0.9"/>
+          <text x="173" y="99" fill="white" font-size="9" font-family="Montserrat">Barranquilla</text>
+          <!-- Bucaramanga -->
+          <circle cx="200" cy="180" r="5" fill="#6baed6" opacity="0.9"/>
+          <text x="208" y="184" fill="white" font-size="9" font-family="Montserrat">Bucaramanga</text>
+          <!-- Cartagena -->
+          <circle cx="148" cy="105" r="5" fill="#6baed6" opacity="0.9"/>
+          <text x="118" y="100" fill="white" font-size="9" font-family="Montserrat">Cartagena</text>
+          <!-- Manizales -->
+          <circle cx="162" cy="250" r="4" fill="var(--gold)" opacity="0.7"/>
+          <!-- Pereira -->
+          <circle cx="155" cy="265" r="4" fill="var(--gold)" opacity="0.7"/>
+          <!-- Villavicencio -->
+          <circle cx="218" cy="280" r="4" fill="var(--gold)" opacity="0.7"/>
+          <!-- Pasto -->
+          <circle cx="160" cy="390" r="4" fill="var(--gold)" opacity="0.7"/>
+          <!-- Líneas de cobertura decorativas -->
+          <line x1="185" y1="265" x2="155" y2="205" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="185" y1="265" x2="155" y2="320" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="185" y1="265" x2="165" y2="95" stroke="rgba(201,168,76,0.15)" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Label centro -->
+          <text x="200" y="465" fill="rgba(201,168,76,0.5)" font-size="9" font-family="Montserrat" text-anchor="middle" letter-spacing="3">COLOMBIA</text>
+        </svg>
+      </div>
+
+      <!-- Info de ciudades -->
+      <div class="fade-up">
+        <span class="section-tag">Cobertura Nacional</span>
+        <h2 class="section-title">Presencia en todo<br/><span>el Territorio Nacional</span></h2>
+        <p class="section-subtitle">
+          Operamos en los 32 departamentos de Colombia con equipos móviles especializados, garantizando la misma calidad de servicio en cualquier rincón del país.
+        </p>
+
+        <div class="cities-grid">
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Bogotá D.C.</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Medellín</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Cali</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Barranquilla</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Bucaramanga</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Cartagena</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Manizales</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Villavicencio</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Pereira</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Cúcuta</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Ibagué</span></div>
+          <div class="city-item"><div class="city-dot"></div><span class="city-name">Pasto</span></div>
+        </div>
+
+        <div class="national-badge">
+          <i class="fas fa-globe-americas"></i>
+          <p><strong>Cobertura nacional total:</strong> Contamos con equipos operativos en los 32 departamentos de Colombia. Sin importar la ubicación de su proyecto, llegamos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     CONTACTO
+====================================================== -->
+<section id="contacto">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">Contáctenos</span>
+      <h2 class="section-title">Solicite su <span>Propuesta</span></h2>
+      <p class="section-subtitle">
+        Cuéntenos sobre su proyecto y uno de nuestros ingenieros especialistas le responderá en menos de 24 horas con una propuesta técnica y económica detallada.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div class="fade-up">
+        <h3>Información de Contacto</h3>
+        <p>Estamos disponibles para atender sus consultas y brindarle la asesoría técnica que su proyecto requiere.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div class="contact-item-label">WhatsApp</div>
+              <div class="contact-item-value">+57 300 000 0000</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-item-label">Correo Empresarial</div>
+              <div class="contact-item-value">info@geosurvey.com.co</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-item-label">Dirección</div>
+              <div class="contact-item-value">Bogotá, Colombia<br/>Cra. 7 # 45-23, Of. 502</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="contact-item-label">Horario de Atención</div>
+              <div class="contact-item-value">Lun – Vie: 8:00 am – 6:00 pm<br/>Sáb: 8:00 am – 12:00 pm</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="contact-form-wrap fade-up">
+        <div class="form-title">Solicitar Propuesta Técnica</div>
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Su nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / Organización</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de la empresa" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" required />
+            </div>
+            <div class="form-group">
+              <label for="correo">Correo electrónico *</label>
+              <input type="email" id="correo" name="correo" placeholder="correo@empresa.com" required />
+            </div>
+            <div class="form-group full">
+              <label for="servicio">Servicio requerido *</label>
+              <select id="servicio" name="servicio" required>
+                <option value="" disabled selected>Seleccione un servicio</option>
+                <option>Levantamiento Planimétrico</option>
+                <option>Levantamiento Altimétrico</option>
+                <option>Levantamiento Planialtimétrico</option>
+                <option>Replanteo de Obra Civil</option>
+                <option>Georeferenciación GNSS</option>
+                <option>Catastro y Actualización Predial</option>
+                <option>Fotogrametría con Dron</option>
+                <option>Modelado Digital del Terreno</option>
+                <option>Cálculo de Volúmenes</option>
+                <option>Curvas de Nivel</option>
+                <option>Deslindes y Subdivisiones</option>
+                <option>Topografía para Vías</option>
+                <option>Topografía para Urbanismo</option>
+                <option>Supervisión Técnica en Campo</option>
+                <option>Otro servicio</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="mensaje">Descripción del proyecto *</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Describa brevemente su proyecto: ubicación, área aproximada, plazo requerido y cualquier especificación técnica relevante." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit" style="margin-top:20px;font-size:.9rem;">
+            <i class="fas fa-paper-plane"></i> Solicitar Propuesta
+          </button>
+        </form>
+        <div id="form-success" style="display:none;margin-top:20px;background:rgba(37,168,102,.1);border:1px solid rgba(37,168,102,.3);border-radius:10px;padding:18px 20px;color:#1a7a4a;font-family:'Montserrat',sans-serif;font-size:.88rem;font-weight:600;">
+          <i class="fas fa-check-circle"></i> ¡Gracias! Su solicitud fue enviada correctamente. Le contactaremos pronto.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Marca -->
+      <div class="footer-brand">
+        <div class="brand" style="margin-bottom:0;">
+          <div class="brand-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">GEOSURVEY</span>
+            <span class="brand-tagline">Topografía & Ingeniería</span>
+          </div>
+        </div>
+        <p>Empresa especializada en servicios de topografía e ingeniería con cobertura en todo el territorio colombiano. Tecnología de vanguardia, equipo certificado y compromiso con la excelencia.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Links rápidos -->
+      <div>
+        <div class="footer-col-title">Navegación</div>
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Quiénes Somos</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Portafolio</a></li>
+          <li><a href="#tecnologia">Tecnología</a></li>
+          <li><a href="#cobertura">Cobertura</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Servicios -->
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <ul class="footer-links">
+          <li><a href="#servicios">Levantamientos topográficos</a></li>
+          <li><a href="#servicios">Georeferenciación GNSS</a></li>
+          <li><a href="#servicios">Fotogrametría con Dron</a></li>
+          <li><a href="#servicios">Modelado Digital</a></li>
+          <li><a href="#servicios">Catastro Predial</a></li>
+          <li><a href="#servicios">Replanteos de Obra</a></li>
+          <li><a href="#servicios">Supervisión Técnica</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <div class="footer-col-title">Legal &amp; Info</div>
+        <ul class="footer-links">
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Términos de Servicio</a></li>
+          <li><a href="#">Política de Datos</a></li>
+          <li><a href="#">PQRS</a></li>
+          <li><a href="#">Trabaje con Nosotros</a></li>
+        </ul>
+        <div style="margin-top:24px;">
+          <div class="footer-cert">
+            <i class="fas fa-certificate"></i> IGAC Certificado
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 <strong style="color:rgba(255,255,255,.6);">GEOSURVEY Topografía &amp; Ingeniería</strong>. Todos los derechos reservados.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;">
+        <a href="#">Política de Privacidad</a>
+        <a href="#">Términos y Condiciones</a>
+        <a href="#">Mapa del Sitio</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================================================
+     FLOATING BUTTONS
+====================================================== -->
+<a href="https://wa.me/573000000000?text=Hola%2C%20me%20interesa%20conocer%20sus%20servicios%20topográficos" class="whatsapp-float" aria-label="Contactar por WhatsApp" target="_blank" rel="noopener">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<button class="back-top" id="backTop" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+<script>
+  /* ---- Header scroll ---- */
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+    document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+  }, { passive: true });
+
+  /* ---- Hamburger / mobile nav ---- */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ---- Active nav link on scroll ---- */
+  const sections = document.querySelectorAll('section[id], div[id="inicio"]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+
+  /* ---- Fade-up on scroll ---- */
+  const fadeItems = document.querySelectorAll('.fade-up:not(.visible)');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeItems.forEach(el => fadeObserver.observe(el));
+
+  /* ---- Projects filter (UI only) ---- */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  /* ---- Fix: service card icon for curvas de nivel ---- */
+  document.querySelectorAll('.service-icon-wrap').forEach(w => {
+    if (w.style.display === 'none') w.remove();
+  });
+  // Ensure curvas de nivel card icon is correct
+  const curvasCard = [...document.querySelectorAll('.service-title')]
+    .find(t => t.textContent.includes('Curvas'));
+  if (curvasCard) {
+    const badIcon = curvasCard.previousElementSibling;
+    if (badIcon && badIcon.textContent.includes('⛰')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'service-icon-wrap';
+      wrap.innerHTML = '<i class="fas fa-wave-square"></i>';
+      badIcon.replaceWith(wrap);
+    }
+  }
+
+  /* ---- Form submission ---- */
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const required = this.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(f => {
+      f.style.borderColor = '';
+      if (!f.value.trim()) {
+        f.style.borderColor = '#e53e3e';
+        valid = false;
+      }
+    });
+    if (!valid) return;
+    const btn = this.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+    setTimeout(() => {
+      this.reset();
+      this.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, 1600);
+  });
+</script>
+
+</body>
+</html>
